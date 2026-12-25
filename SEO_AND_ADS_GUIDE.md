@@ -41,6 +41,7 @@ The previous Vite + React Single Page Application had several blockers for searc
 
 1. **Deploy the Astro build** to GitHub Pages (push to `main` so `.github/workflows/deploy.yml` runs, or run `npm run deploy`).
    - In GitHub repository **Settings → Pages**, make sure **Source** is set to **GitHub Actions** (if using `.github/workflows/deploy.yml`) or the `gh-pages` branch (if using `npm run deploy`).
+   - If the `deploy` job says `Branch "main" is not allowed to deploy to github-pages`, go to **Settings → Environments → `github-pages` → Deployment branches and tags** and add `main` as an allowed branch (this happens when migrating from a `gh-pages` branch setup).
 2. **Verify site ownership in [Google Search Console](https://search.google.com/search-console)**:
    - Add a **URL prefix** property: `https://sahajananddigital.github.io/printing-tools/`
    - Choose **HTML tag** verification, copy the `content="..."` value.
