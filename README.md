@@ -60,7 +60,7 @@ See the dedicated [SEO & Google AdSense Setup Guide](./SEO_AND_ADS_GUIDE.md) for
 ## Deployment (GitHub Pages)
 
 The project includes both:
-1. **GitHub Actions** (`.github/workflows/deploy.yml`) — automatically builds and deploys on pushes to `main` (recommended; set your AdSense/Search Console IDs under *Settings → Secrets and variables → Actions → Variables*).
+1. **GitHub Actions** ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) — automatically builds `./dist` and publishes it to the `gh-pages` branch on pushes to `main` (set **Settings → Pages → Source** to **Deploy from a branch → `gh-pages`**; optional AdSense/Search Console IDs can be set under *Settings → Secrets and variables → Actions → Variables*).
 2. **Manual CLI deploy**:
    ```bash
    npm run deploy
