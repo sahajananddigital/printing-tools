@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import IdCardGenerator from '../tools/IdCardGenerator/IdCardGenerator.jsx';
+---
+
+<ToolPageShell slug="id-card-generator">
+  <IdCardGenerator client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading ID Card &amp; Event Badge Generator workspace...
+    </div>
+  </IdCardGenerator>
+</ToolPageShell>

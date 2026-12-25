@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import CsvToLabels from '../tools/CsvToLabels/CsvToLabels.jsx';
+---
+
+<ToolPageShell slug="csv-to-labels">
+  <CsvToLabels client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading CSV to Sticker Labels workspace...
+    </div>
+  </CsvToLabels>
+</ToolPageShell>

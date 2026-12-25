@@ -430,6 +430,92 @@ export const TOOLS = [
     ],
     relatedSlugs: ['image-to-pdf', 'google-doc-to-markdown', 'pdf-sign'],
   },
+  {
+    slug: "csv-to-labels",
+    name: "CSV to Sticker Labels",
+    shortName: "CSV Labels",
+    category: "PDF & Printing",
+    color: "orange",
+    icon: "tag",
+    cardDescription:
+      "Convert CSV or pasted lists into print-ready A4 sticker label sheets (3x8, 2x5, 4x10, or custom) and export PNG or PDF.",
+    tagline:
+      "Upload a CSV or paste label rows, choose an A4 sticker grid plan, customize typography, and export PNG or multi-page PDF sheets.",
+    seoTitle: "Free CSV to Sticker Labels Generator — Print A4 Address & Product Labels",
+    seoDescription:
+      "Turn CSV contact lists or product SKUs into print-ready 3x8, 2x5, or 4x10 A4 sticker label sheets directly in your browser. Export high-DPI PNG or multi-page PDF.",
+    keywords:
+      "csv to labels, sticker label generator, a4 address labels pdf, print mailing labels from csv, 24 labels per page a4",
+    overview:
+      "CSV to Sticker Labels converts spreadsheets or pasted address lines into crisp 300-DPI A4 sticker sheets. Pick from standard 3x8 (24 labels), 2x5 (10 shipping labels), or 4x10 (40 compact labels) presets—or configure your own custom grid, font size, colors, and cut guides without uploading contact data.",
+    steps: [
+      "Upload a .csv file or switch to the Edit / Paste Text tab to enter label lines manually.",
+      "Select a Sheet Grid Plan (3x8, 2x5, 4x10, or custom columns and rows).",
+      "Customize font style, font size, text color, column gap, and cut-guide borders.",
+      "Preview every A4 page and export as PNG or a multi-page print-ready PDF.",
+    ],
+    tips: [
+      `Enable "Skip first row" when your CSV includes column headers like Name, Address, Phone.`,
+      "Use the 2x5 shipping preset for large parcel labels and 3x8 or 4x10 for mailing stickers.",
+    ],
+    useCases: ["Mailing Address Stickers", "Shipping Parcel Labels", "Product & Box Tags", "Event Name Badges"],
+    faqs: [
+      {
+        question: "How many labels fit on one A4 page?",
+        answer:
+          "You can pick 24 labels (3x8), 10 shipping labels (2x5), 40 compact labels (4x10), or define any custom column and row count. Extra rows automatically flow onto additional PDF pages.",
+      },
+      {
+        question: "Is my CSV contact list uploaded anywhere?",
+        answer:
+          "No. CSV parsing, canvas rendering, and PDF generation run 100% locally inside your browser.",
+      },
+    ],
+    relatedSlugs: ["invoice-duplicator", "image-to-pdf", "id-card-generator"],
+  },
+  {
+    slug: "id-card-generator",
+    name: "ID Card & Poster Studio",
+    shortName: "ID Card Studio",
+    category: "Image & Photo",
+    color: "indigo",
+    icon: "id-card",
+    cardDescription:
+      "Design event badges, staff ID cards, or social story posters with portrait cropping, theme plans, and custom backgrounds.",
+    tagline:
+      "Select a badge or poster plan, upload and crop a portrait, customize colors or backgrounds, and export crisp PNG or JPG cards.",
+    seoTitle: "Free Online ID Card & Event Badge Maker — Custom Portrait & Templates",
+    seoDescription:
+      "Create event delegate badges, staff ID cards, and social story posters in your browser. Crop portraits cleanly, choose theme colors or custom backgrounds, and download PNG or JPG.",
+    keywords:
+      "id card generator, event badge maker, delegate pass creator, staff id card online, portrait poster maker",
+    overview:
+      "ID Card & Poster Studio lets organizers, teams, and creators produce branded event badges, staff ID cards, and social frames in seconds. Pick a preset layout size, crop your portrait with zoom and rotation controls, customize colors and text—or upload your own template background—completely offline.",
+    steps: [
+      "Choose a Card / Poster Plan (Event Badge, Corporate ID, Social Story, or Square Post).",
+      "Select an accent theme and photo shape (Rounded, Circle, or Square), or upload a custom background.",
+      "Upload a portrait and frame it using the interactive zoom and rotation cropper.",
+      "Customize organization, role tag, name, and subtitle, then download as PNG or JPG.",
+    ],
+    tips: [
+      "Use Circle shape on Square or Corporate ID layouts for a clean modern profile look.",
+      "Upload your own PNG background graphic if your event already has custom artwork.",
+    ],
+    useCases: ["Conference Delegate Badges", "Employee & Student IDs", "Event Social Frames", "Speaker Announcements"],
+    faqs: [
+      {
+        question: "Can I use my own background template image?",
+        answer:
+          `Yes. Click "Optional: Upload Custom Background" to overlay your cropped portrait and text onto your own template artwork.`,
+      },
+      {
+        question: "Are uploaded portraits sent to any server?",
+        answer:
+          "No. Image cropping and canvas compositing happen locally in your browser.",
+      },
+    ],
+    relatedSlugs: ["passport-photo", "background-remover", "csv-to-labels"],
+  }
 ];
 
 export function getToolBySlug(slug) {
