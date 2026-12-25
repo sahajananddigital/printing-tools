@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sahajananddigital.github.io/printing-tools/sitemap-index.xml

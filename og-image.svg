@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="96" y="100" width="84" height="84" rx="20" fill="#2563eb"/>
+  <path d="M120 156h-5a5 5 0 0 1-5-5v-14a5 5 0 0 1 5-5h46a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-5" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 132v-12a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v12" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="146" width="36" height="22" rx="3" fill="#ffffff"/>
+  <text x="204" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#0f172a">Printing Tools</text>
+  <text x="96" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#0f172a">Free, Private Browser-Side</text>
+  <text x="96" y="324" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#2563eb">PDF, Photo &amp; Printing Utilities</text>
+  <text x="96" y="394" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#475569">Invoice Duplicator • Passport Photo Maker • AI Background Remover</text>
+  <text x="96" y="434" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#475569">Merge PDFs • E-Sign PDF • Image to PDF • OCR Extractor • GDoc to Markdown</text>
+  <rect x="96" y="486" width="330" height="52" rx="26" fill="#dcfce7"/>
+  <text x="126" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#166534">100% Client-Side Privacy</text>
+</svg>

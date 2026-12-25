@@ -1,0 +1,16 @@
+{
+  "name": "Printing Tools",
+  "short_name": "Printing Tools",
+  "description": "Free, 100% private browser-side PDF, photo, and printing utilities.",
+  "start_url": "/printing-tools/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/printing-tools/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
