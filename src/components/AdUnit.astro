@@ -1,0 +1,66 @@
+---
+import { ADSENSE } from '../config/site';
+
+interface Props {
+  slot: 'top' | 'inContent' | 'bottom' | 'sidebar';
+  format?: 'auto' | 'horizontal' | 'rectangle' | 'vertical';
+  class?: string;
+}
+
+const { slot, format = 'auto', class: className = '' } = Astro.props;
+
+const slotId = ADSENSE.slots[slot] || '';
+const isConfigured = Boolean(ADSENSE.client && slotId && !ADSENSE.client.includes('XXXX'));
+const showPlaceholder = !isConfigured && ADSENSE.showPlaceholders;
+
+const heightClasses = {
+  top: 'min-h-[90px]',
+  inContent: 'min-h-[100px]',
+  bottom: 'min-h-[120px]',
+  sidebar: 'min-h-[250px]',
+};
+---
+
+{
+  isConfigured && (
+    <aside
+      aria-label="Advertisement"
+      class={`my-6 flex flex-col items-center justify-center overflow-hidden ${heightClasses[slot]} ${className}`}
+    >
+      <span class="text-[11px] uppercase tracking-wider text-gray-400 mb-1">Advertisement</span>
+      <div class="w-full">
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-client={ADSENSE.client}
+          data-ad-slot={slotId}
+          data-ad-format={format}
+          data-full-width-responsive="true"
+        />
+      </div>
+      <script is:inline>
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) {
+          // AdSense blocked or not yet ready
+        }
+      </script>
+    </aside>
+  )
+}
+
+{
+  showPlaceholder && (
+    <aside
+      aria-label="Ad slot preview"
+      class={`my-6 rounded-xl border border-dashed border-gray-300 bg-gray-100/80 px-4 py-4 text-center flex flex-col items-center justify-center ${heightClasses[slot]} ${className}`}
+    >
+      <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">
+        AdSense Slot Preview ({slot})
+      </span>
+      <span class="text-xs text-gray-400 mt-1">
+        Set <code>PUBLIC_ADSENSE_CLIENT</code> and <code>PUBLIC_ADSENSE_SLOT_{slot.replace(/[A-Z]/g, (m) => `_${m}`).toUpperCase()}</code> to activate live ads.
+      </span>
+    </aside>
+  )
+}

@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Download, Copy, Check, FileText, Loader2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, Copy, Check, FileText, Loader2 } from 'lucide-react';
 import DropZone from '../../components/ui/DropZone';
 import { extractText } from '../../utils/textExtractor';
-import SEO from '../../components/SEO';
 
 const TextExtractor = () => {
     const [file, setFile] = useState(null);
@@ -107,23 +105,6 @@ const TextExtractor = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <SEO
-                title="OCR Text Extractor - Extract Text from Images & PDFs Online"
-                description="Convert images and scanned PDFs into editable text with our free OCR tool. Perfect for receipts, cheques, and documents. Fast, accurate, and runs entirely in your browser."
-                keywords="ocr online, text extractor, image to text, pdf to text, optical character recognition, scan to text, extract text from image, free ocr"
-                url="/text-extractor"
-            />
-
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <h1 className="text-3xl font-bold text-gray-900">Text Extractor (OCR)</h1>
-                <p className="text-gray-600 mt-2">
-                    Upload an image or PDF to extract text. Works great for documents, cheques, receipts, and more.
-                </p>
-            </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
                 {!file ? (

@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Download, RefreshCw, FileText, X, MoveUp, MoveDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, RefreshCw, FileText, X, MoveUp, MoveDown } from 'lucide-react';
 import DropZone from '../../components/ui/DropZone';
 import { mergePdfs } from '../../utils/pdfMerger';
-import SEO from '../../components/SEO';
 
 const PdfMerge = () => {
     const [files, setFiles] = useState([]);
@@ -66,23 +64,6 @@ const PdfMerge = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <SEO
-                title="Merge PDF Files Online - Combine Multiple PDFs Fast & Securely"
-                description="Quickly combine multiple PDF documents into a single file. Reorder pages with ease. No files are uploaded; all merging happens locally in your browser for maximum security."
-                keywords="merge pdf online, combine pdf files, pdf joiner, concatenate pdf, merge documents, free pdf merger, secure pdf tools"
-                url="/pdf-merge"
-            />
-
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <h1 className="text-3xl font-bold text-gray-900">Merge PDFs</h1>
-                <p className="text-gray-600 mt-2">
-                    Combine multiple PDF files into one document. Drag and drop to reorder.
-                </p>
-            </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
 

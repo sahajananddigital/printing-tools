@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="Terms of Service"
+  description="Terms of Service and acceptable use guidelines for Printing Tools free online browser utilities."
+  canonicalPath="/terms/"
+  showTopAd={false}
+  showBottomAd={false}
+>
+  <article class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-12 space-y-6 text-gray-600 leading-relaxed">
+    <header class="border-b border-gray-100 pb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">Terms of Service</h1>
+      <p class="text-sm text-gray-500">Last updated: December 2026</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">1. Acceptance of Terms</h2>
+      <p>
+        By accessing and using Printing Tools, you agree to comply with these Terms of Service and all applicable laws.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">2. Free Browser-Side Utilities</h2>
+      <p>
+        All tools are provided free of charge for personal and commercial productivity. Because files are processed locally in your browser, you remain solely responsible for keeping backups of original documents and verifying final outputs (such as official passport photo compliance, printed invoice figures, or legal signatures) before submission.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">3. Disclaimer of Warranties</h2>
+      <p>
+        Printing Tools is provided &ldquo;as is&rdquo; without warranties of any kind, express or implied. We do not guarantee uninterrupted availability or fitness for a specific regulatory purpose.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">4. Privacy</h2>
+      <p>
+        Please review our <a href={withBase('/privacy-policy/')} class="text-blue-600 underline">Privacy Policy</a> to understand how local processing and advertising cookies work on this site.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

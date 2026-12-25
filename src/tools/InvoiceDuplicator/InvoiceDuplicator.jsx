@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Download, RefreshCw, FileCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, RefreshCw, FileCheck } from 'lucide-react';
 import DropZone from '../../components/ui/DropZone';
 import { duplicateInvoice } from '../../utils/pdfProcessor';
-import SEO from '../../components/SEO';
 
 const InvoiceDuplicator = () => {
     const [file, setFile] = useState(null);
@@ -58,22 +56,6 @@ const InvoiceDuplicator = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <SEO
-                title="A4 Invoice Duplicator & Cropper - Print 2 Invoices on 1 Sheet"
-                description="Save paper and reduce printing costs by duplicating your A4 or A5 invoices. Crop empty space and print two copies on a single A4 page. 100% private, browser-side processing."
-                keywords="invoice duplicator, crop invoice pdf, print 2 invoices on one page, a4 to a5 invoice, save printing paper, online invoice tool, pdf cropper"
-                url="/invoice-duplicator"
-            />
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <h1 className="text-3xl font-bold text-gray-900">Invoice Duplicator</h1>
-                <p className="text-gray-600 mt-2">
-                    Upload an A4 invoice. Adjust the cut position to remove empty space at the bottom of the invoice.
-                </p>
-            </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
 

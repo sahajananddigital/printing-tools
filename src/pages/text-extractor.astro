@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import TextExtractor from '../tools/TextExtractor/TextExtractor.jsx';
+---
+
+<ToolPageShell slug="text-extractor">
+  <TextExtractor client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Text Extractor (OCR) workspace...
+    </div>
+  </TextExtractor>
+</ToolPageShell>

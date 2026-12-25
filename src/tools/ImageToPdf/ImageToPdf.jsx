@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Download, Image as ImageIcon, X, MoveUp, MoveDown, FileImage } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, Image as ImageIcon, X, MoveUp, MoveDown, FileImage } from 'lucide-react';
 import DropZone from '../../components/ui/DropZone';
 import { convertImagesToPdf } from '../../utils/imageToPdf';
-import SEO from '../../components/SEO';
 
 const ImageToPdf = () => {
     const [files, setFiles] = useState([]);
@@ -94,23 +92,6 @@ const ImageToPdf = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <SEO
-                title="Image to PDF Converter - Convert JPG, PNG to PDF Online"
-                description="Easily convert multiple images (JPG, PNG, WEBP) into a single high-quality PDF document. Reorder images and create your PDF in seconds. Private and secure browser-side conversion."
-                keywords="image to pdf, jpg to pdf, png to pdf, convert photos to pdf, online image to pdf, batch image to pdf, free pdf converter"
-                url="/image-to-pdf"
-            />
-
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <h1 className="text-3xl font-bold text-gray-900">Image to PDF</h1>
-                <p className="text-gray-600 mt-2">
-                    Convert multiple images into a single PDF document. Drag and drop to reorder.
-                </p>
-            </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
 

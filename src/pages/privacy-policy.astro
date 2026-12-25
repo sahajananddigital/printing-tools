@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy Policy for Printing Tools: zero server uploads for your files, local browser processing, cookies, and Google AdSense disclosures."
+  canonicalPath="/privacy-policy/"
+  showTopAd={false}
+  showBottomAd={false}
+>
+  <article class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-12 space-y-6 text-gray-600 leading-relaxed">
+    <header class="border-b border-gray-100 pb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">Privacy Policy</h1>
+      <p class="text-sm text-gray-500">Last updated: December 2026</p>
+    </header>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">1. Client-Side File Processing (Zero Uploads)</h2>
+      <p>
+        Printing Tools is designed with privacy at its core. All PDFs, invoices, images, signatures, and text pasted into our tools are processed 100% locally inside your web browser. We do not upload, transmit, store, or inspect any files you open in our tools on our servers.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">2. Local Storage &amp; Preferences</h2>
+      <p>
+        We may store lightweight preferences (such as your cookie consent choice) in your browser&apos;s <code>localStorage</code>. You can clear this data at any time through your browser settings.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">3. Advertising &amp; Google AdSense</h2>
+      <p>
+        To keep Printing Tools free for everyone, we display advertisements served by Google AdSense and third-party ad vendors:
+      </p>
+      <ul class="list-disc pl-6 space-y-1.5">
+        <li>
+          Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
+        </li>
+        <li>
+          Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
+        </li>
+        <li>
+          You may opt out of personalized advertising by visiting{' '}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">
+            Google Ads Settings
+          </a>{' '}
+          or by visiting{' '}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">
+            aboutads.info
+          </a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">4. Analytics &amp; Server Logs</h2>
+      <p>
+        This site is hosted as static pages on GitHub Pages. Standard web server logs (such as IP address, browser user-agent, and page URLs requested) may be collected by our hosting provider (GitHub) for security and reliability, as governed by the GitHub Privacy Statement.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">5. Third-Party Libraries &amp; CDNs</h2>
+      <p>
+        Optional client-side AI features (such as Background Remover and OCR) may fetch open-source model weights directly from public CDNs into your browser cache so they can run locally. No user files are sent to those CDNs.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-xl font-bold text-gray-900">6. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, please reach out via our{' '}
+        <a href={withBase('/contact/')} class="text-blue-600 underline">Contact page</a> or open an issue on{' '}
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">GitHub</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

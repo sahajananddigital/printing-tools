@@ -1,0 +1,329 @@
+---
+import '../styles/global.css';
+import { SITE, ADSENSE, withBase, absoluteUrl } from '../config/site';
+import { TOOLS } from '../data/tools';
+import AdUnit from '../components/AdUnit.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  showTopAd?: boolean;
+  showBottomAd?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  keywords = 'printing tools, pdf tools, invoice duplicator, passport photo maker, background remover, merge pdf, e-sign pdf, ocr text extractor',
+  canonicalPath,
+  noindex = false,
+  structuredData,
+  showTopAd = true,
+  showBottomAd = true,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = canonicalPath
+  ? absoluteUrl(canonicalPath)
+  : new URL(Astro.url.pathname, SITE.siteUrl).toString();
+const ogImageUrl = absoluteUrl('/og-image.svg');
+
+const adsenseEnabled = Boolean(ADSENSE.client && !ADSENSE.client.includes('XXXX'));
+const schemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) => {
+  const target = withBase(path);
+  if (path === '/') return currentPath === target || currentPath === target.replace(/\/$/, '');
+  return currentPath.startsWith(target);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content={SITE.author} />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
+    />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta name="theme-color" content="#2563eb" />
+
+    {
+      SITE.googleSiteVerification && (
+        <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+      )
+    }
+
+    {/* Open Graph / Facebook */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {/* Fonts used in E-Sign PDF & typography */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Sacramento&display=swap"
+      rel="stylesheet"
+    />
+
+    {/* Google AdSense */}
+    {
+      adsenseEnabled && (
+        <>
+          <meta name="google-adsense-account" content={ADSENSE.client} />
+          <script
+            is:inline
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
+            crossorigin="anonymous"
+          />
+        </>
+      )
+    }
+
+    {/* Google Analytics 4 (optional) */}
+    {
+      SITE.gaMeasurementId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}
+          />
+          <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
+    }
+
+    {/* Structured Data (JSON-LD) */}
+    {
+      schemas.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+
+  <body class="min-h-screen bg-gray-50 flex flex-col text-gray-900">
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+      <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+        <a
+          href={withBase('/')}
+          class="flex items-center gap-2 text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors"
+        >
+          <svg
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+            <rect x="6" y="14" width="12" height="8" rx="1" />
+          </svg>
+          <span>Printing Tools</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main navigation">
+          <a
+            href={withBase('/')}
+            class={`transition-colors ${isActive('/') ? 'text-blue-600 font-semibold' : 'text-gray-600 hover:text-blue-600'}`}
+          >
+            Tools
+          </a>
+          <a
+            href={withBase('/docs/')}
+            class={`transition-colors ${isActive('/docs/') ? 'text-blue-600 font-semibold' : 'text-gray-600 hover:text-blue-600'}`}
+          >
+            Docs
+          </a>
+          <a
+            href={withBase('/about/')}
+            class={`transition-colors ${isActive('/about/') ? 'text-blue-600 font-semibold' : 'text-gray-600 hover:text-blue-600'}`}
+          >
+            About
+          </a>
+          <a
+            href={withBase('/contribute/')}
+            class={`transition-colors ${isActive('/contribute/') ? 'text-blue-600 font-semibold' : 'text-gray-600 hover:text-blue-600'}`}
+          >
+            Contribute
+          </a>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-500 hover:text-gray-900 transition-colors"
+            title="GitHub Repository"
+            aria-label="GitHub Repository"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-2 text-sm">
+        <a href={withBase('/')} class="block py-1.5 text-gray-700 hover:text-blue-600 font-medium">Tools</a>
+        <a href={withBase('/docs/')} class="block py-1.5 text-gray-700 hover:text-blue-600 font-medium">Documentation</a>
+        <a href={withBase('/about/')} class="block py-1.5 text-gray-700 hover:text-blue-600 font-medium">About</a>
+        <a href={withBase('/contribute/')} class="block py-1.5 text-gray-700 hover:text-blue-600 font-medium">Contribute</a>
+        <a href={withBase('/privacy-policy/')} class="block py-1.5 text-gray-700 hover:text-blue-600 font-medium">Privacy Policy</a>
+      </div>
+    </header>
+
+    <main class="flex-1 container mx-auto px-4 py-8">
+      {showTopAd && <AdUnit slot="top" format="horizontal" class="max-w-4xl mx-auto mt-0 mb-8" />}
+      <slot />
+      {showBottomAd && <AdUnit slot="bottom" format="auto" class="max-w-4xl mx-auto mt-12 mb-0" />}
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-12 mt-auto">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-gray-500 text-sm">
+          <div class="space-y-4">
+            <a href={withBase('/')} class="flex items-center gap-2 text-xl font-bold text-gray-900">
+              <svg
+                class="w-6 h-6 text-blue-600"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                <rect x="6" y="14" width="12" height="8" rx="1" />
+              </svg>
+              <span>Printing Tools</span>
+            </a>
+            <p class="leading-relaxed">
+              Fast, free, and 100% browser-based PDF, photo, and printing utilities. Your documents never leave your device.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-900 uppercase tracking-wider mb-4 text-xs">Popular Tools</h4>
+            <ul class="space-y-2">
+              {
+                TOOLS.slice(0, 4).map((tool) => (
+                  <li>
+                    <a href={withBase(`/${tool.slug}/`)} class="hover:text-blue-600 transition-colors">
+                      {tool.name}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-900 uppercase tracking-wider mb-4 text-xs">More Utilities</h4>
+            <ul class="space-y-2">
+              {
+                TOOLS.slice(4).map((tool) => (
+                  <li>
+                    <a href={withBase(`/${tool.slug}/`)} class="hover:text-blue-600 transition-colors">
+                      {tool.name}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-gray-900 uppercase tracking-wider mb-4 text-xs">Resources & Legal</h4>
+            <ul class="space-y-2">
+              <li><a href={withBase('/docs/')} class="hover:text-blue-600 transition-colors">Documentation</a></li>
+              <li><a href={withBase('/about/')} class="hover:text-blue-600 transition-colors">About Us</a></li>
+              <li><a href={withBase('/privacy-policy/')} class="hover:text-blue-600 transition-colors">Privacy Policy</a></li>
+              <li><a href={withBase('/terms/')} class="hover:text-blue-600 transition-colors">Terms of Service</a></li>
+              <li><a href={withBase('/contact/')} class="hover:text-blue-600 transition-colors">Contact & Support</a></li>
+              <li><a href={withBase('/contribute/')} class="hover:text-blue-600 transition-colors">Contribute on GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. Open-source browser utilities.</p>
+          <p>Zero server uploads &bull; Client-side privacy</p>
+        </div>
+      </div>
+    </footer>
+
+    <CookieConsent />
+
+    <script is:inline>
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', function () {
+        const menu = document.getElementById('mobile-menu');
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

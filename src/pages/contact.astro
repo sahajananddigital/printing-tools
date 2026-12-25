@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact & Support"
+  description="Get in touch with the Printing Tools team for bug reports, feature suggestions, or general support."
+  canonicalPath="/contact/"
+  showTopAd={false}
+  showBottomAd={false}
+>
+  <article class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-12 space-y-6">
+    <header>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">Contact &amp; Support</h1>
+      <p class="text-gray-600">
+        Have feedback, spotted a bug, or want to request a new printing or PDF tool? We&apos;d love to hear from you.
+      </p>
+    </header>
+
+    <div class="grid sm:grid-cols-2 gap-6 pt-2">
+      <div class="p-6 rounded-xl border border-gray-200 bg-gray-50">
+        <h2 class="font-bold text-gray-900 mb-2">Bug Reports &amp; Feature Requests</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Track issues and suggest improvements directly in our public repository.
+        </p>
+        <a
+          href={`${SITE.githubUrl}/issues`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+        >
+          Open GitHub Issues
+        </a>
+      </div>
+
+      <div class="p-6 rounded-xl border border-gray-200 bg-gray-50">
+        <h2 class="font-bold text-gray-900 mb-2">Project &amp; Privacy Inquiries</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Reach our maintainers through our GitHub organization or review our contribution guide.
+        </p>
+        <a
+          href={withBase('/contribute/')}
+          class="inline-block px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition-colors"
+        >
+          Contribution Guide
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdUnit from '../components/AdUnit.astro';
+import ToolIcon from '../components/ToolIcon.astro';
+import { SITE, withBase, absoluteUrl } from '../config/site';
+import { TOOLS, COLOR_THEMES } from '../data/tools';
+
+const homeUrl = absoluteUrl('/');
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: homeUrl,
+    description: SITE.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Free Browser-Based Printing & PDF Tools',
+    itemListElement: TOOLS.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.name,
+      url: absoluteUrl(`/${tool.slug}/`),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Free Online Printing Tools — Invoice Duplicator, PDF Merger & Passport Photo Maker"
+  description={SITE.description}
+  keywords="printing tools, online pdf tools, invoice duplicator, passport photo maker, background remover, pdf merger, e-sign pdf, ocr text extractor, image to pdf, google docs to markdown, private pdf tools"
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <div class="max-w-5xl mx-auto">
+    <section class="text-center mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-4">
+        100% Free &bull; Runs Locally in Your Browser &bull; Zero File Uploads
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+        Free Online Printing &amp; Document Tools
+      </h1>
+      <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Duplicate A5 invoices onto A4 sheets, create passport photos, remove backgrounds with AI, merge or e-sign PDFs, and extract text via OCR—without uploading a single file to any server.
+      </p>
+    </section>
+
+    <section aria-label="Available Tools" class="mb-12">
+      <h2 class="text-xl font-bold text-gray-900 mb-5">Available Tools</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        {
+          TOOLS.map((tool) => {
+            const theme = COLOR_THEMES[tool.color] || COLOR_THEMES.blue;
+            return (
+              <a
+                href={withBase(`/${tool.slug}/`)}
+                class={`block p-6 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md ${theme.borderHover} transition-all group`}
+              >
+                <div class="flex items-start justify-between mb-4">
+                  <div class={`p-3 rounded-lg transition-colors ${theme.iconBg} ${theme.iconText} ${theme.iconBgHover}`}>
+                    <ToolIcon name={tool.icon} class="w-6 h-6" />
+                  </div>
+                  <svg
+                    class="w-5 h-5 text-gray-400 group-hover:text-blue-500 transition-colors"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{tool.name}</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">{tool.cardDescription}</p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <AdUnit slot="inContent" format="auto" />
+
+    <section class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Why Use Client-Side Printing Tools?</h2>
+      <div class="grid sm:grid-cols-3 gap-6 text-sm text-gray-600">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1.5">Complete Privacy</h3>
+          <p class="leading-relaxed">
+            Invoices, bank cheques, ID photos, and signed contracts are processed entirely inside your browser using JavaScript and WebAssembly. Nothing is uploaded to remote servers.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1.5">Instant Speed &amp; No Limits</h3>
+          <p class="leading-relaxed">
+            Skip upload queues, watermarks, and daily quotas. Convert, merge, crop, and sign documents directly with your own device CPU.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-1.5">Print-Ready Precision</h3>
+          <p class="leading-relaxed">
+            Generated PDFs preserve vector sharpness and exact physical dimensions (A4, A5, 4x6, 35x45mm, 2x2") so your prints come out accurate every time.
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-gray-100 flex flex-wrap gap-4 text-sm">
+        <a href={withBase('/docs/')} class="font-semibold text-blue-600 hover:underline">
+          Explore Tool Documentation &rarr;
+        </a>
+        <a href={withBase('/about/')} class="font-semibold text-gray-700 hover:text-blue-600">
+          How It Works &rarr;
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

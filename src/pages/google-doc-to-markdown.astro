@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import GoogleDocToMarkdown from '../tools/GoogleDocToMarkdown/GoogleDocToMarkdown.jsx';
+---
+
+<ToolPageShell slug="google-doc-to-markdown">
+  <GoogleDocToMarkdown client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Google Doc to Markdown converter...
+    </div>
+  </GoogleDocToMarkdown>
+</ToolPageShell>

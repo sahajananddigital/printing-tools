@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { ArrowLeft, Download, Image as ImageIcon, X, Loader2, Palette, Trash2, Upload, Monitor, Smartphone, RefreshCw, Sun, Contrast, Sliders, Shield, Zap, Layers } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, Image as ImageIcon, X, Loader2, Palette, Trash2, Upload, Monitor, Smartphone, RefreshCw, Sun, Contrast, Sliders, Shield, Zap, Layers } from 'lucide-react';
 import DropZone from '../../components/ui/DropZone';
-import SEO from '../../components/SEO';
 import { removeBackground } from '@imgly/background-removal';
 
 const PRESET_COLORS = [
@@ -280,28 +278,10 @@ const BackgroundRemover = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4">
-            <SEO
-                title="Free AI Background Remover - Remove Backgrounds Online"
-                description="Remove image backgrounds instantly for free using AI. 100% private, browser-side processing. Change backgrounds to solid colors, gradients or custom images."
-                keywords="background remover, remove background, transparent background, ai background removal, free photo editor, online image tool"
-                url="/background-remover"
-            />
-
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl font-bold text-gray-900">AI Background Remover</h1>
-                        <p className="text-gray-600 mt-2">
-                            Automatically remove backgrounds with professional results in seconds.
-                        </p>
-                    </div>
-                    {originalImage && (
-                        <div className="flex gap-2">
+        <div className="max-w-7xl mx-auto">
+            {originalImage && (
+                <div className="mb-6 flex justify-end">
+                    <div className="flex gap-2">
                             <button
                                 onClick={() => setShowCompare(!showCompare)}
                                 className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${showCompare ? 'bg-blue-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}
@@ -322,10 +302,9 @@ const BackgroundRemover = () => {
                                 <Trash2 className="w-4 h-4 text-red-500" />
                                 Reset
                             </button>
-                        </div>
-                    )}
+                    </div>
                 </div>
-            </div>
+            )}
 
             <div className="bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
                 {!originalImage ? (

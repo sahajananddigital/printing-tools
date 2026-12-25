@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import ImageToPdf from '../tools/ImageToPdf/ImageToPdf.jsx';
+---
+
+<ToolPageShell slug="image-to-pdf">
+  <ImageToPdf client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Image to PDF workspace...
+    </div>
+  </ImageToPdf>
+</ToolPageShell>

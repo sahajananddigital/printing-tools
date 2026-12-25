@@ -1,34 +1,26 @@
 # Printing Tools
 
-A collection of client-side utility tools for printing and PDF manipulation.
+A fast, privacy-first suite of browser-side utilities for printing, PDF manipulation, image editing, and document conversion—built with **Astro** (Static Site Generation) + **React Islands** for instant Google indexing and zero-upload client-side privacy.
 
-## Tools
+## Live Tools
 
-### Invoice Duplicator
-A tool designed to duplicate half-page invoices (A5) onto a single A4 sheet to save paper.
-
-### Passport Photo Maker
-Create professional passport photos with background removal, color customization, and tiling on A4 or 4x6 paper.
-
-**Features:**
-- **Background Removal**: AI-powered background removal entirely in your browser.
-- **Custom Backgrounds**: Change background to white, blue, or other standard colors.
-- **Suit Overlay**: Add a formal suit overlay to your portrait.
-- **Multiple Sizes**: Support for standard 35x45mm and US 2x2 inch photos.
-- **Print-Ready Tiling**: Automatically tiles photos onto A4 or 4x6 photo paper for easy printing.
-
-**Features:**
-- **Strict A4 Output**: Automatically scales and positions content onto a standard A4 page.
-- **Adjustable Split**: "Cut Position" slider allows you to crop empty space from the bottom of the invoice to ensure a perfect fit.
-- **Client-Side Only**: All processing happens in your browser using `pdf-lib`. No files are ever uploaded to a server.
-- **Distortion-Free**: Uses advanced masking techniques to duplicate content without stretching or squeezing.
+- **Invoice Duplicator** (`/invoice-duplicator/`) — Crop half-page A5 invoices and duplicate two distortion-free copies onto a single A4 PDF sheet.
+- **Passport Photo Maker** (`/passport-photo/`) — Crop to 35×45mm or US 2×2", remove backgrounds locally with AI, add background colors or a suit overlay, and tile onto A4, A5, or 4×6 paper with crop marks.
+- **AI Background Remover** (`/background-remover/`) — Remove photo backgrounds in the browser with comparison slider, edge feathering, drop shadows, and custom colors/gradients/backdrops.
+- **Merge PDFs** (`/pdf-merge/`) — Combine and reorder multiple PDFs cleanly.
+- **E-Sign PDF** (`/pdf-sign/`) — Draw, type, or upload a signature, position it on any PDF page, and download.
+- **Image to PDF** (`/image-to-pdf/`) — Convert and reorder JPG and PNG images into a single PDF.
+- **Google Doc to Markdown** (`/google-doc-to-markdown/`) — Convert Google Docs rich clipboard HTML into clean Markdown and HTML (preserving bold, italics, and lists for Samsung Notes and blogs).
+- **Text Extractor (OCR)** (`/text-extractor/`) — Extract text from images and multi-page PDFs locally with Tesseract.js.
 
 ## Tech Stack
-- **Framework**: React + Vite
-- **Styling**: Tailwind CSS v4
-- **PDF Processing**: pdf-lib
+
+- **Framework**: [Astro](https://astro.build/) (`output: 'static'`, `format: 'directory'`)
+- **Interactive Islands**: React 19 via `@astrojs/react` (`client:only="react"` for browser PDF/Canvas/WASM tools)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
+- **SEO & Indexing**: `@astrojs/sitemap`, per-route static HTML, canonical URLs, JSON-LD (`SoftwareApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`, `TechArticle`), OpenGraph & Twitter Cards
+- **Monetization**: Configurable Google AdSense (`src/components/AdUnit.astro`, `public/ads.txt`, Privacy Policy / Terms / About / Contact pages, Cookie Consent notice)
 - **Testing**: Vitest
-- **Routing**: React Router (HashRouter)
 
 ## Local Development
 
@@ -37,34 +29,43 @@ Create professional passport photos with background removal, color customization
    npm install
    ```
 
-2. **Start dev server:**
+2. **Configure optional environment variables:**
+   Copy `.env.example` to `.env` if you want to test Google AdSense or Search Console verification tags locally:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. **Start Astro dev server:**
    ```bash
    npm run dev
    ```
 
-3. **Run tests:**
+4. **Run unit tests:**
    ```bash
-   npm run test
+   npm test -- --run
+   ```
+
+5. **Build static production output (`dist/`):**
+   ```bash
+   npm run build
+   ```
+
+## Google Indexing & AdSense Setup
+
+See the dedicated [SEO & Google AdSense Setup Guide](./SEO_AND_ADS_GUIDE.md) for:
+- Why the migration from React SPA to Astro fixes Google indexing
+- How to verify the site in **Google Search Console** and submit `sitemap-index.xml`
+- How to configure **Google AdSense** (`PUBLIC_ADSENSE_CLIENT`, slot IDs, `ads.txt`, and GitHub Actions variables)
+
+## Deployment (GitHub Pages)
+
+The project includes both:
+1. **GitHub Actions** (`.github/workflows/deploy.yml`) — automatically builds and deploys on pushes to `main` (recommended; set your AdSense/Search Console IDs under *Settings → Secrets and variables → Actions → Variables*).
+2. **Manual CLI deploy**:
+   ```bash
+   npm run deploy
    ```
 
 ## Contributing
 
-Contributions are welcome! Whether you want to report a bug, suggest a new feature, or contribute code, your help makes this project better.
-
-### How to Contribute
-- **Report a Bug**: Use the [Bug Report](https://github.com/sahajananddigital/printing-tools/issues/new?template=bug_report.md) template.
-- **Suggest a Feature**: Use the [Feature Request](https://github.com/sahajananddigital/printing-tools/issues/new?template=feature_request.md) template.
-- **Contribute Code**: Check out the existing issues or open a new one to discuss your idea. Fork the repository, create a branch, and submit a Pull Request.
-
-For more details, visit the [Contribute](/contribute) page within the application.
-
-## Deployment
-
-The project is configured to deploy to **GitHub Pages**.
-
-1. **Push changes to main branch.**
-2. **Run deployment script:**
-   ```bash
-   npm run deploy
-   ```
-   This will build the project and push the `dist` folder to the `gh-pages` branch.
+Contributions, bug reports, and feature requests are welcome! Visit the in-app `/contribute/` page or open an issue on [GitHub](https://github.com/sahajananddigital/printing-tools/issues).

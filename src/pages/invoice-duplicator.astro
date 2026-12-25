@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import InvoiceDuplicator from '../tools/InvoiceDuplicator/InvoiceDuplicator.jsx';
+---
+
+<ToolPageShell slug="invoice-duplicator">
+  <InvoiceDuplicator client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Invoice Duplicator workspace...
+    </div>
+  </InvoiceDuplicator>
+</ToolPageShell>

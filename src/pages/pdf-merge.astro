@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import PdfMerge from '../tools/PdfMerge/PdfMerge.jsx';
+---
+
+<ToolPageShell slug="pdf-merge">
+  <PdfMerge client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Merge PDFs workspace...
+    </div>
+  </PdfMerge>
+</ToolPageShell>

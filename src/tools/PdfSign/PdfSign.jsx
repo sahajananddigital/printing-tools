@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { ArrowLeft, Download, RefreshCw, Pen, Type, Image as ImageIcon, FileText } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Download, RefreshCw, Pen, Type, Image as ImageIcon, FileText } from 'lucide-react';
 import SignatureCanvas from 'react-signature-canvas';
 import Draggable from 'react-draggable';
 import { Document, Page, pdfjs } from 'react-pdf';
@@ -8,7 +7,6 @@ import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import DropZone from '../../components/ui/DropZone';
 import { signPdf } from '../../utils/pdfSigner';
-import SEO from '../../components/SEO';
 
 // Configure PDF Worker
 // Use local worker from node_modules via URL constructor for Vite
@@ -167,22 +165,6 @@ const PdfSign = () => {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <SEO
-                title="E-Sign PDF Online - Add Digital Signatures to Your Documents"
-                description="Sign PDF files securely in your browser. Draw your signature, type it with elegant fonts, or upload an image. Your documents never leave your computer."
-                keywords="e-sign pdf, sign pdf online, digital signature, electronic signature, free pdf signer, fill and sign pdf, secure digital signature"
-                url="/pdf-sign"
-            />
-            <div className="mb-8">
-                <Link to="/" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-4 transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Tools
-                </Link>
-                <h1 className="text-3xl font-bold text-gray-900">E-Sign PDF</h1>
-                <p className="text-gray-600 mt-2">
-                    Upload a PDF and add your signature. Draw, type, or upload an image.
-                </p>
-            </div>
 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
                 {!file ? (

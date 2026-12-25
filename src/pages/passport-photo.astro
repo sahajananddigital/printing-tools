@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import PassportPhoto from '../tools/PassportPhoto/PassportPhoto.jsx';
+---
+
+<ToolPageShell slug="passport-photo">
+  <PassportPhoto client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Passport Photo Maker workspace...
+    </div>
+  </PassportPhoto>
+</ToolPageShell>

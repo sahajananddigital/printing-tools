@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import BackgroundRemover from '../tools/BackgroundRemover/BackgroundRemover.jsx';
+---
+
+<ToolPageShell slug="background-remover">
+  <BackgroundRemover client:only="react">
+    <div slot="fallback" class="bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-500">
+      Loading Background Remover workspace...
+    </div>
+  </BackgroundRemover>
+</ToolPageShell>
